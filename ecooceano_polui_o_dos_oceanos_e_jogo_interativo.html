@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoOceano | Guardiões dos Mares</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        pixel: ['"Press Start 2P"', 'monospace'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        abyss: '#031326',
+                        seafoam: '#2dd4bf',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'wave': 'wave 10s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.8', filter: 'drop-shadow(0 0 15px rgba(45, 212, 191, 0.6))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 25px rgba(56, 189, 248, 0.9))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #031326;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(12, 74, 110, 0.35);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(45, 212, 191, 0.5);
+            box-shadow: 0 12px 40px 0 rgba(14, 165, 233, 0.25);
+        }
+        .glow-text {
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        /* Personalização da barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2dd4bf;
+        }
+        canvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-seafoam selection:text-abyss">
+
+    <!-- CABEÇALHO / NAVEGAÇÃO -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-abyss/80 backdrop-blur-md border-b border-ocean-800/40" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- LOGÓTIPO DA EQUIPA -->
+            <a href="#inicio" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-seafoam to-ocean-600 p-0.5 shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full bg-abyss rounded-[10px] flex items-center justify-center">
+                        <svg class="w-8 h-8 text-seafoam group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6C17.636 6 6 17.636 6 32C6 46.364 17.636 58 32 58C46.364 58 58 46.364 58 32C58 17.636 46.364 6 32 6ZM32 52C20.972 52 12 43.028 12 32C12 20.972 20.972 12 32 12C43.028 12 52 20.972 52 32C52 43.028 43.028 52 32 52Z" fill="currentColor" opacity="0.3"/>
+                            <path d="M20 34C24 38 28 30 32 34C36 38 40 30 44 34" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M16 26C22 30 26 22 32 26C38 30 42 22 48 26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="32" cy="18" r="3" fill="#f1f5f9"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-seafoam via-ocean-400 to-white">EcoOceano</span>
+                    <span class="block text-[10px] uppercase tracking-widest text-ocean-400 font-semibold">Projeto de Preservação Marinha</span>
+                </div>
+            </a>
+
+            <!-- Ligações de Navegação -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                <a href="#inicio" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-ocean-900/50 transition">Início</a>
+                <a href="#sobre" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-ocean-900/50 transition">Sobre</a>
+                <a href="#curiosidades" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-ocean-900/50 transition">Curiosidades</a>
+                <a href="#dicas" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-ocean-900/50 transition">Dicas</a>
+                <a href="#tecnologias" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-ocean-900/50 transition">Tecnologias</a>
+            </nav>
+
+            <!-- Botão Iniciar Jogo -->
+            <div class="hidden sm:flex items-center">
+                <a href="#jogo" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-seafoam to-ocean-600 text-abyss hover:shadow-lg hover:shadow-seafoam/30 hover:scale-105 active:scale-95 transition-all duration-200 flex items-center space-x-2">
+                    <i class="fa-solid font-black fa-gamepad"></i>
+                    <span>Iniciar Jogo</span>
+                </a>
+            </div>
+
+            <!-- Botão do Menu Móvel -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-300 hover:text-white focus:outline-none" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu Móvel -->
+        <div id="mobileMenu" class="hidden md:hidden bg-abyss/95 border-b border-ocean-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="block py-2 px-3 rounded-md text-slate-200 hover:bg-ocean-900">Início</a>
+            <a href="#sobre" class="block py-2 px-3 rounded-md text-slate-200 hover:bg-ocean-900">Sobre O Problema</a>
+            <a href="#curiosidades" class="block py-2 px-3 rounded-md text-slate-200 hover:bg-ocean-900">Curiosidades</a>
+            <a href="#dicas" class="block py-2 px-3 rounded-md text-slate-200 hover:bg-ocean-900">Dicas Sustentáveis</a>
+            <a href="#tecnologias" class="block py-2 px-3 rounded-md text-slate-200 hover:bg-ocean-900">Tecnologias</a>
+            <a href="#jogo" class="block py-2 px-3 text-center rounded-xl bg-gradient-to-r from-seafoam to-ocean-600 text-abyss font-bold mt-2">
+                <i class="fa-solid fa-gamepad mr-2"></i> Jogar Agora
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- PÁGINA INICIAL / BANNER PRINCIPAL -->
+        <section id="inicio" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-16 px-4">
+            <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-ocean-800/40 via-abyss to-abyss"></div>
+            <div class="absolute inset-0 opacity-20 pointer-events-none" id="bubbleBg"></div>
+
+            <div class="relative z-10 max-w-5xl mx-auto text-center space-y-8">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card text-seafoam text-xs sm:text-sm font-semibold tracking-wide uppercase border border-seafoam/30 animate-float">
+                    <i class="fa-solid fa-water"></i>
+                    <span>Projeto Global de Preservação dos Oceanos</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight text-white">
+                    Protegendo Nossos <br class="hidden sm:inline" />
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-seafoam via-ocean-400 to-sky-200 glow-text">Oceanos para o Futuro</span>
+                </h1>
+
+                <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-xl font-normal leading-relaxed">
+                    <strong class="text-white">Objetivo do Projeto:</strong> Conscientizar a sociedade sobre os perigos devastadores da poluição marinha por plásticos e resíduos industriais, promovendo ações sustentáveis práticas e apresentando soluções tecnológicas inovadoras para salvar a vida nos oceanos.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#jogo" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-seafoam via-ocean-400 to-ocean-600 text-abyss font-black text-lg shadow-xl shadow-seafoam/20 hover:scale-105 hover:shadow-seafoam/40 active:scale-95 transition-all duration-300 flex items-center justify-center space-x-3 group">
+                        <i class="fa-solid fa-gamepad text-xl group-hover:rotate-12 transition-transform"></i>
+                        <span>Iniciar o Jogo Educativo</span>
+                    </a>
+                    <a href="#sobre" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-slate-200 hover:text-white font-bold text-lg hover:bg-ocean-800/50 hover:border-ocean-400/50 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span>Explorar Dados</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 text-left">
+                    <div class="glass-card p-4 rounded-xl border border-ocean-800/60">
+                        <span class="block text-2xl sm:text-3xl font-extrabold text-seafoam">+8 Mi</span>
+                        <span class="text-xs text-slate-400 uppercase font-medium">Toneladas de Plástico/Ano</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border border-ocean-800/60">
+                        <span class="block text-2xl sm:text-3xl font-extrabold text-ocean-400">100.000+</span>
+                        <span class="text-xs text-slate-400 uppercase font-medium">Animais Mortos/Ano</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border border-ocean-800/60">
+                        <span class="block text-2xl sm:text-3xl font-extrabold text-sky-300">50-80%</span>
+                        <span class="text-xs text-slate-400 uppercase font-medium">Oxigénio Gerado no Mar</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border border-ocean-800/60">
+                        <span class="block text-2xl sm:text-3xl font-extrabold text-teal-300">500 Anos</span>
+                        <span class="text-xs text-slate-400 uppercase font-medium">Decomposição do Plástico</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE OS OCEANOS E A POLUIÇÃO -->
+        <section id="sobre" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-seafoam text-sm font-bold tracking-widest uppercase"><i class="fa-solid fa-circle-info mr-2"></i>Compreender a Crise</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Sobre a Poluição dos Oceanos</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-seafoam to-ocean-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="space-y-6">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-ocean-100 flex items-center gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                        O Problema Ambiental Escolhido
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed text-lg">
+                        Os oceanos cobrem mais de 70% da superfície do nosso planeta e sustentam a vida na Terra. No entanto, o descarte desenfreado de plásticos, esgoto não tratado, derramamentos de petróleo e resíduos químicos estão a sufocar a vida marinha a uma velocidade alarmante.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Estima-se que até 2050 haverá <strong>mais plástico do que peixes nos mares</strong> se nenhuma atitude global imediata for tomada. Pequenos pedaços conhecidos como <em>microplásticos</em> entram na cadeia alimentar, contaminando peixes e chegando aos nossos próprios pratos.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-ocean-950/80 border-l-4 border-seafoam">
+                        <p class="text-sm text-slate-300 italic">
+                            "Não existe 'jogar fora'. Quando jogamos algo fora no mar, esse 'fora' é a nossa própria casa."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                    <h4 class="text-xl font-bold text-white flex items-center justify-between border-b border-ocean-800 pb-4">
+                        <span>Dados e Estatísticas Críticas</span>
+                        <i class="fa-solid fa-chart-line text-seafoam"></i>
+                    </h4>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-300">Origem do Lixo Marinho (Atividades Terrestres)</span>
+                                <span class="text-seafoam font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-ocean-950 rounded-full h-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-ocean-500 to-seafoam h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-300">Espécies de Aves e Animais Marinhos Afetados</span>
+                                <span class="text-amber-400 font-bold">700+ Espécies</span>
+                            </div>
+                            <div class="w-full bg-ocean-950 rounded-full h-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-amber-500 to-rose-500 h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-300">Plásticos Descartáveis não Reciclados</span>
+                                <span class="text-sky-400 font-bold">91%</span>
+                            </div>
+                            <div class="w-full bg-ocean-950 rounded-full h-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-sky-500 to-ocean-400 h-full rounded-full" style="width: 91%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 text-xs text-slate-400 text-center">
+                        Fonte: ONU Meio Ambiente e Ocean Conservancy (Estudos Globais)
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-2xl">
+                        <i class="fa-solid fa-skull-crossbones"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Impactos Ambientais Diretos</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-rose-400 mt-1"></i>
+                            <span><strong>Sufocamento e Ingestão:</strong> Tartarugas confundem sacos de plástico com águas-vivas e morrem por asfixia ou obstrução.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-rose-400 mt-1"></i>
+                            <span><strong>Destruição dos Corais:</strong> A poluição química causa o branqueamento e a morte dos recifes de coral.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-rose-400 mt-1"></i>
+                            <span><strong>Redes Fantasma:</strong> Equipamentos de pesca abandonados continuam a matar peixes, focas e golfinhos por décadas.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-seafoam/10 border border-seafoam/30 flex items-center justify-center text-seafoam text-2xl">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Como a Tecnologia Pode Ajudar</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-seafoam mt-1"></i>
+                            <span><strong>Monitorização por Satélite e IA:</strong> Identificação proativa de "ilhas de lixo" e manchas de óleo em tempo real.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-seafoam mt-1"></i>
+                            <span><strong>Drones Limpadores Autónomos:</strong> Barcos robóticos movidos a energia solar que filtram resíduos de rios e portos.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-seafoam mt-1"></i>
+                            <span><strong>Sensores IoT Submarinos:</strong> Medição contínua da qualidade da água, pH, salinidade e presença de poluentes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURIOSIDADES -->
+        <section id="curiosidades" class="py-24 bg-ocean-950/60 border-y border-ocean-800/40 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-seafoam text-sm font-bold tracking-widest uppercase"><i class="fa-solid fa-lightbulb mr-2"></i>Sabias que?</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white">10 Curiosidades Surpreendentes</h2>
+                    <p class="text-slate-400">Passa o cursor ou toca nos cartões interativos para descobrir segredos fascinantes e impressionantes sobre os mares.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="curiositiesGrid"></div>
+            </div>
+        </section>
+
+        <!-- DICAS SUSTENTÁVEIS -->
+        <section id="dicas" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-seafoam text-sm font-bold tracking-widest uppercase"><i class="fa-solid fa-hand-holding-heart mr-2"></i>Ação Individual</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">15 Dicas Sustentáveis para o Dia a Dia</h2>
+                <p class="text-slate-300">Pequenas mudanças no teu hábito salvam milhares de vidas marinhas. Marca as dicas que já praticas!</p>
+                
+                <div class="inline-flex items-center space-x-3 glass-card px-6 py-3 rounded-2xl border border-seafoam/40">
+                    <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+                    <span class="text-sm font-bold text-slate-200">O Teu Progresso Ecológico: <span id="tipsCompletedCount" class="text-seafoam text-lg font-black">0</span> / 15 Praticados</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10" id="tipsFilterContainer">
+                <button onclick="filterTips('todos')" class="tip-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold glass-card border-seafoam text-seafoam">Todos</button>
+                <button onclick="filterTips('consumo')" class="tip-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white">Consumo Consciente</button>
+                <button onclick="filterTips('descarte')" class="tip-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white">Descarte & Reciclagem</button>
+                <button onclick="filterTips('habito')" class="tip-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white">Hábitos Domésticos</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tipsContainer"></div>
+        </section>
+
+        <!-- TECNOLOGIAS SUSTENTÁVEIS -->
+        <section id="tecnologias" class="py-24 bg-ocean-950/80 border-t border-ocean-800/40 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto space-y-16">
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="text-seafoam text-sm font-bold tracking-widest uppercase"><i class="fa-solid fa-robot mr-2"></i>Inovação & Futuro</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Tecnologias Sustentáveis Aplicadas</h2>
+                    <p class="text-slate-300">Conhece as principais ferramentas tecnológicas que estão a revolucionar a proteção ambiental e dos oceanos.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 1. Energia Solar -->
+                    <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4 flex flex-col justify-between border-t-4 border-amber-400">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">1. Energia Solar</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Captura a radiação solar através de painéis fotovoltaicos para gerar energia limpa. Nos oceanos, alimenta barcos de limpeza autónomos, boias de monitorização e dessalinizadores sem queimar combustíveis fósseis.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-ocean-800/60 text-xs text-amber-300 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Redução drástica da pegada de carbono
+                        </div>
+                    </div>
+
+                    <!-- 2. Energia Eólica -->
+                    <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4 flex flex-col justify-between border-t-4 border-sky-400">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 text-2xl">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">2. Energia Eólica</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Utiliza a força dos ventos através de turbinas gigantescas (incluindo usinas offshore em alto-mar). É vital para descarbonizar a matriz energética do planeta e mitigar o aquecimento dos oceanos.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-ocean-800/60 text-xs text-sky-300 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-fan"></i> Energia renovável inesgotável
+                        </div>
+                    </div>
+
+                    <!-- 3. IoT Ambiental -->
+                    <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4 flex flex-col justify-between border-t-4 border-seafoam">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-seafoam/10 border border-seafoam/30 flex items-center justify-center text-seafoam text-2xl">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">3. IoT Ambiental</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                A Internet das Coisas (IoT) conecta milhares de dispositivos subaquáticos e estações costeiras em rede. Transmite em tempo real dados críticos sobre temperatura, níveis de plástico, pH e biodiversidade.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-ocean-800/60 text-xs text-seafoam font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-wifi"></i> Conectividade global em tempo real
+                        </div>
+                    </div>
+
+                    <!-- 4. Inteligência Artificial -->
+                    <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4 flex flex-col justify-between border-t-4 border-purple-400 md:col-span-1 lg:col-span-1">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-400/10 border border-purple-400/30 flex items-center justify-center text-purple-400 text-2xl">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">4. Inteligência Artificial</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Algoritmos de aprendizagem automática analisam imagens de satélite e sonares para prever rotas de manilhas de lixo, identificar navios a descartar resíduos ilegalmente e rastrear animais marinhos ameaçados.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-ocean-800/60 text-xs text-purple-300 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-microchip"></i> Análise preditiva e reconhecimento de padrões
+                        </div>
+                    </div>
+
+                    <!-- 5. Sensores Inteligentes -->
+                    <div class="glass-card p-8 rounded-3xl glass-card-hover space-y-4 flex flex-col justify-between border-t-4 border-emerald-400 md:col-span-2 lg:col-span-2">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-2xl">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">5. Sensores Inteligentes</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Sensores óticos, acústicos e eletroquímicos de alta precisão colocados no oceano detetam instantaneamente contaminações por metais pesados, derramamentos de óleo e microplásticos invisíveis a olho nu, disparando alertas imediatos para equipas de resgate ecológico.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-ocean-800/60 text-xs text-emerald-300 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> Deteção ultra-rápida de contaminação química
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOGO INTERATIVO -->
+        <section id="jogo" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="glass-card rounded-3xl p-4 sm:p-8 border border-seafoam/30 shadow-2xl space-y-6">
+                
+                <div class="flex flex-col md:flex-row items-center justify-between border-b border-ocean-800 pb-6 gap-4">
+                    <div class="text-center md:text-left space-y-1">
+                        <div class="flex items-center justify-center md:justify-start space-x-2 text-seafoam text-xs font-bold uppercase tracking-widest">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Mini-Jogo Educativo de 5 Fases (Modo Facilitado)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white font-pixel">O GUARDIÃO DAS PROFUNDEZAS</h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="toggleSoundBtn" class="px-4 py-2 rounded-xl glass-card text-xs font-bold hover:bg-ocean-800 transition flex items-center space-x-2 text-seafoam">
+                            <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+                            <span id="soundText">Som: ON</span>
+                        </button>
+                        <button id="restartGameBtn" class="px-4 py-2 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-white text-xs font-bold transition flex items-center space-x-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Reiniciar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-ocean-950/90 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 space-y-2 border border-ocean-800">
+                    <div class="flex items-center justify-between text-amber-400 font-bold gap-2">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-compass"></i> COMO JOGAR:</span>
+                        <span class="text-xs bg-seafoam/20 text-seafoam px-2.5 py-1 rounded-full border border-seafoam/40">✨ Dificuldade Acessível Ativada</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div>🎮 <strong>Movimento:</strong> Setas / WASD / Painel Tátil</div>
+                        <div>🥊 <strong>Ação/Ataque:</strong> Barra de ESPAÇO ou Botão Bater</div>
+                        <div>💚 <strong>Dica Fácil:</strong> Recolher lixo dá <strong>+15% de oxigénio</strong>! Bater nos peixes mutantes cura-os.</div>
+                    </div>
+                </div>
+
+                <div class="relative w-full aspect-[16/9] max-h-[580px] bg-black rounded-2xl overflow-hidden shadow-2xl border-2 border-ocean-700/60" id="canvasWrapper">
+                    <canvas id="gameCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+
+                    <!-- Comandos Virtuais para Dispositivos Móveis -->
+                    <div class="absolute bottom-4 left-4 z-20 flex gap-2 md:hidden" id="mobileControlsDpad">
+                        <div class="grid grid-cols-3 gap-1 w-32 h-32 bg-abyss/80 p-2 rounded-2xl backdrop-blur-md border border-seafoam/30">
+                            <div></div>
+                            <button id="btnUp" class="bg-ocean-800 rounded-lg text-white font-bold text-lg active:bg-seafoam active:text-abyss">▲</button>
+                            <div></div>
+                            <button id="btnLeft" class="bg-ocean-800 rounded-lg text-white font-bold text-lg active:bg-seafoam active:text-abyss">◄</button>
+                            <button id="btnDown" class="bg-ocean-800 rounded-lg text-white font-bold text-lg active:bg-seafoam active:text-abyss">▼</button>
+                            <button id="btnRight" class="bg-ocean-800 rounded-lg text-white font-bold text-lg active:bg-seafoam active:text-abyss">►</button>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-4 right-4 z-20 md:hidden" id="mobileControlsAction">
+                        <button id="btnPunch" class="w-20 h-20 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 text-white font-black text-xl shadow-lg border-2 border-white active:scale-95 flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-hand-fist"></i>
+                            <span class="text-[9px] uppercase">BATER</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-abyss border-t border-ocean-900 py-12 px-4 sm:px-6 lg:px-8 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-seafoam flex items-center justify-center text-abyss font-bold">
+                    <i class="fa-solid fa-water"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">EcoOceano - Projeto de Preservação</p>
+                    <p class="text-xs text-slate-500">Desenvolvido com dedicação pela equipa para salvar os oceanos.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 font-medium">
+                <a href="#inicio" class="hover:text-seafoam transition">Início</a>
+                <a href="#sobre" class="hover:text-seafoam transition">Sobre</a>
+                <a href="#curiosidades" class="hover:text-seafoam transition">Curiosidades</a>
+                <a href="#dicas" class="hover:text-seafoam transition">Dicas Sustentáveis</a>
+                <a href="#tecnologias" class="hover:text-seafoam transition">Tecnologias</a>
+                <a href="#jogo" class="hover:text-seafoam transition">Jogo</a>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center md:text-right">
+                &copy; 2026 EcoOceano. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // CURIOSIDADES
+        const curiositiesData = [
+            {
+                id: 1,
+                title: "O Verdadeiro Pulmão da Terra",
+                icon: "fa-leaf",
+                color: "text-emerald-400",
+                text: "Mais de 50% a 80% do oxigénio do planeta é produzido pelos oceanos, principalmente pelo fitoplâncton fotossintetizante, e não pela Floresta Amazónica!",
+                fact: "A proloclorococo, uma microalga marinha, gera 1 em cada 5 respirações humanas."
+            },
+            {
+                id: 2,
+                title: "Ilha de Lixo Maior que a França",
+                icon: "fa-dumpster",
+                color: "text-amber-400",
+                text: "O Grande Manto de Lixo do Pacífico possui mais de 1,6 milhão de km², abrigando cerca de 80.000 toneladas de resíduos plásticos flutuantes.",
+                fact: "Ela contém cerca de 1,8 bilião de pedaços de plástico soltos."
+            },
+            {
+                id: 3,
+                title: "Decomposição Milenar",
+                icon: "fa-hourglass-half",
+                color: "text-sky-400",
+                text: "Uma garrafa PET descartada no mar pode levar até 450 a 500 anos para se decompor totalmente, mas o microplástico nunca desaparece a 100%.",
+                fact: "Linhas de nylon de pesca podem durar mais de 600 anos no fundo do mar."
+            },
+            {
+                id: 4,
+                title: "A Fossa das Marianas Bateu Recorde",
+                icon: "fa-mountain",
+                color: "text-purple-400",
+                text: "A quase 11.000 metros de profundidade no ponto mais profundo do planeta, exploradores encontraram um saco de plástico e embalagens de doces.",
+                fact: "Até a vida abissal isolada contém vestígios de contaminação sintética."
+            },
+            {
+                id: 5,
+                title: "Tartarugas & Sacos de Plástico",
+                icon: "fa-otter",
+                color: "text-teal-400",
+                text: "Tartarugas marinhas enxergam a luz refletida em sacos de plástico na água exatamente da mesma forma que enxergam suas presas preferidas: águas-vivas.",
+                fact: "Mais de 52% das tartarugas marinhas no mundo já ingeriram plástico."
+            },
+            {
+                id: 6,
+                title: "Microplásticos na Nossa Salada",
+                icon: "fa-fish",
+                color: "text-rose-400",
+                text: "Peixes e mariscos consomem partículas de plástico. Estimativas mostram que humanos podem estar a ingerir o equivalente a um cartão de crédito por semana!",
+                fact: "Foram encontrados microplásticos até na água da chuva e no sangue humano."
+            },
+            {
+                id: 7,
+                title: "O Som no Oceano Viaja Longe",
+                icon: "fa-volume-high",
+                color: "text-indigo-400",
+                text: "A poluição sonora marinha por motores de navios confunde e ensurdece baleias e golfinhos que usam ecolocalização para caçar.",
+                fact: "Baleias-azuis conseguem comunicar a mais de 1.600 km sob a água."
+            },
+            {
+                id: 8,
+                title: "Recifes de Coral em Perigo",
+                icon: "fa-gem",
+                color: "text-pink-400",
+                text: "Apesar de cobrirem menos de 1% do oceano, os recifes de coral abrigam 25% de toda a biodiversidade marinha. O aquecimento e o plástico estão a destruí-los.",
+                fact: "O plástico aumenta em 20 vezes o risco de doenças nos corais."
+            },
+            {
+                id: 9,
+                title: "Redes Fantasma Perigosas",
+                icon: "fa-network-wired",
+                color: "text-amber-500",
+                text: "Cerca de 640.000 toneladas de redes de pesca são perdidas ou abandonadas no mar a cada ano, capturando e matando animais indefinidamente.",
+                fact: "Representam cerca de 10% de todo o lixo plástico nos oceanos."
+            },
+            {
+                id: 10,
+                title: "Exploração Inexplorada",
+                icon: "fa-compass",
+                color: "text-seafoam",
+                text: "Conhecemos mais sobre a superfície da Lua do que sobre o fundo do oceano humano. Mais de 80% do oceano permanece não mapeado e inexplorado.",
+                fact: "Milhares de espécies marinhas aguardam para ser descobertas!"
+            }
+        ];
+
+        function renderCuriosities() {
+            const container = document.getElementById('curiositiesGrid');
+            container.innerHTML = curiositiesData.map(c => `
+                <div class="glass-card p-6 rounded-3xl glass-card-hover flex flex-col justify-between space-y-4 relative overflow-hidden group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Curiosidade #${c.id}</span>
+                            <div class="w-10 h-10 rounded-xl bg-ocean-900/80 flex items-center justify-center ${c.color} text-lg">
+                                <i class="fa-solid ${c.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-seafoam transition-colors">${c.title}</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">${c.text}</p>
+                    </div>
+                    <div class="pt-4 border-t border-ocean-800/60 bg-ocean-950/40 -mx-6 -mb-6 p-4 rounded-b-3xl text-xs text-seafoam font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-300"></i>
+                        <span>${c.fact}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // DICAS SUSTENTÁVEIS
+        const tipsData = [
+            { id: 1, category: "consumo", icon: "fa-bag-shopping", title: "Usa Sacos Reutilizáveis (Ecobags)", text: "Substitui sacos de plástico descartáveis por sacos de pano reutilizáveis nas tuas compras." },
+            { id: 2, category: "consumo", icon: "fa-bottle-water", title: "Adota Garrafas Reutilizáveis", text: "Evita comprar garrafas de água plásticas de uso único. Mantém uma garrafa de inox ou vidro por perto." },
+            { id: 3, category: "consumo", icon: "fa-glass-water-droplet", title: "Recusa Palhinhas de Plástico", text: "Opta por palhinhas de inox, bambu ou bebe diretamente pelo copo." },
+            { id: 4, category: "descarte", icon: "fa-recycle", title: "Separa o Lixo Reciclável", text: "Lava as embalagens plásticas e deposita-as no ecoponto amarelo." },
+            { id: 5, category: "habito", icon: "fa-pump-soap", title: "Prefere Cosméticos Sólidos", text: "Champôs e sabonetes em barra eliminam a necessidade de frascos de plástico." },
+            { id: 6, category: "consumo", icon: "fa-utensils", title: "Evita Talheres Descartáveis", text: "Leva contigo um kit de talheres reutilizáveis para quando comer fora." },
+            { id: 7, category: "descarte", icon: "fa-ban-smoking", title: "Nunca Atires Beatas para o Chão", text: "As beatas contêm plástico e químicos tóxicos arrastados pela chuva até aos oceanos." },
+            { id: 8, category: "habito", icon: "fa-shirt", title: "Lava Roupas Sintéticas com Cuidado", text: "Roupas de poliéster libertam microplásticos na lavagem. Utiliza sacos de lavagem protetores." },
+            { id: 9, category: "consumo", icon: "fa-box-open", title: "Compra a Granel", text: "Adquire grãos e temperos a granel em frascos reutilizáveis para reduzir embalagens." },
+            { id: 10, category: "descarte", icon: "fa-trash-arrow-up", title: "Participa em Ações de Limpeza", text: "Junta-te a iniciativas locais para limpar praias, margens de rios e parques." },
+            { id: 11, category: "habito", icon: "fa-oil-well", title: "Nunca Deites Óleo no Lava-Loiça", text: "Um litro de óleo de cozinha contamina milhares de litros de água. Entrega o óleo num ponto de recolha." },
+            { id: 12, category: "consumo", icon: "fa-leaf", title: "Apoia Marcas Sustentáveis", text: "Dá preferência a empresas com selos ambientais e programas ecológicos." },
+            { id: 13, category: "habito", icon: "fa-shower", title: "Reduz o Tempo de Banho", text: "Poupar água potável reduz o volume de esgoto que precisa de tratamento antes de ir ao mar." },
+            { id: 14, category: "descarte", icon: "fa-battery-full", title: "Descarta Pilhas nos Pilhões", text: "Os metais pesados das baterias infiltram-se nos solos e mares. Utiliza os postos de recolha." },
+            { id: 15, category: "habito", icon: "fa-bullhorn", title: "Partilha Conhecimento", text: "Partilha estas dicas e o jogo com amigos para incentivar mais pessoas a proteger o mar!" }
+        ];
+
+        let completedTips = new Set();
+
+        function renderTips(filter = 'todos') {
+            const container = document.getElementById('tipsContainer');
+            const filtered = filter === 'todos' ? tipsData : tipsData.filter(t => t.category === filter);
+
+            container.innerHTML = filtered.map(t => {
+                const isDone = completedTips.has(t.id);
+                return `
+                    <div class="glass-card p-6 rounded-3xl glass-card-hover flex flex-col justify-between space-y-4 border ${isDone ? 'border-seafoam bg-ocean-900/60' : 'border-ocean-800/40'} transition-all">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl ${isDone ? 'bg-seafoam text-abyss' : 'bg-ocean-900 text-seafoam'} flex items-center justify-center text-xl transition-colors">
+                                    <i class="fa-solid ${t.icon}"></i>
+                                </div>
+                                <span class="text-[10px] uppercase font-bold px-3 py-1 rounded-full bg-ocean-950 text-slate-400">${t.category}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">${t.title}</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">${t.text}</p>
+                        </div>
+                        <button onclick="toggleTip(${t.id})" class="w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all ${isDone ? 'bg-seafoam text-abyss shadow-md' : 'bg-ocean-900 text-slate-300 hover:bg-ocean-800 hover:text-white'}">
+                            <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-circle'} text-sm"></i>
+                            <span>${isDone ? 'Praticado com Sucesso!' : 'Marcar como Praticado'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleTip(id) {
+            if (completedTips.has(id)) {
+                completedTips.delete(id);
+            } else {
+                completedTips.add(id);
+            }
+            document.getElementById('tipsCompletedCount').innerText = completedTips.size;
+            renderTips(currentTipFilter);
+        }
+
+        let currentTipFilter = 'todos';
+        function filterTips(cat) {
+            currentTipFilter = cat;
+            document.querySelectorAll('.tip-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-seafoam', 'text-seafoam');
+                btn.classList.add('text-slate-300');
+            });
+            event.target.classList.add('active', 'border-seafoam', 'text-seafoam');
+            event.target.classList.remove('text-slate-300');
+            renderTips(cat);
+        }
+
+        renderCuriosities();
+        renderTips();
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // LÓGICA DO JOGO CANVAS
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvasWrapper');
+            canvas.width = wrapper.clientWidth;
+            canvas.height = wrapper.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Sintetizador de Áudio
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'collect') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                } else if (type === 'punch') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'heal') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'levelUp') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(554, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(659, audioCtx.currentTime + 0.2);
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else if (type === 'hit') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(30, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch(e) {}
+        }
+
+        document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            document.getElementById('soundText').innerText = soundEnabled ? 'Som: ON' : 'Som: OFF';
+        });
+
+        // ESTADO DO JOGO (DEFINIÇÕES DE DIFICULDADE MAIS FÁCIL)
+        let game = {
+            stage: 1,
+            maxStages: 5,
+            trashCollected: 0,
+            trashRequired: 10,
+            score: 0,
+            diverHealth: 100,
+            isGameOver: false,
+            isVictory: false,
+            punchCooldown: 0,
+            isPunching: false,
+            punchTimer: 0,
+        };
+
+        const keys = {
+            ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false,
+            KeyW: false, KeyS: false, KeyA: false, KeyD: false,
+            Space: false
+        };
+
+        window.addEventListener('keydown', e => {
+            if (keys.hasOwnProperty(e.code)) {
+                keys[e.code] = true;
+                if (e.code === 'Space') e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', e => {
+            if (keys.hasOwnProperty(e.code)) {
+                keys[e.code] = false;
+            }
+        });
+
+        function setupTouchControl(id, keyName) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            const start = (e) => { e.preventDefault(); keys[keyName] = true; };
+            const end = (e) => { e.preventDefault(); keys[keyName] = false; };
+            btn.addEventListener('touchstart', start);
+            btn.addEventListener('touchend', end);
+            btn.addEventListener('mousedown', start);
+            btn.addEventListener('mouseup', end);
+        }
+
+        setupTouchControl('btnUp', 'ArrowUp');
+        setupTouchControl('btnDown', 'ArrowDown');
+        setupTouchControl('btnLeft', 'ArrowLeft');
+        setupTouchControl('btnRight', 'ArrowRight');
+
+        const btnPunch = document.getElementById('btnPunch');
+        if (btnPunch) {
+            const doPunch = (e) => { e.preventDefault(); keys['Space'] = true; setTimeout(() => keys['Space'] = false, 200); };
+            btnPunch.addEventListener('touchstart', doPunch);
+            btnPunch.addEventListener('mousedown', doPunch);
+        }
+
+        document.getElementById('restartGameBtn').addEventListener('click', resetGame);
+
+        // PERSONAGEM (Mergulhador com velocidade aumentada de 4 para 5.5)
+        const diver = {
+            x: 100,
+            y: 200,
+            width: 50,
+            height: 70,
+            speed: 5.5,
+            facing: 'right',
+            bubbles: []
+        };
+
+        let trashes = [];
+        let fishes = [];
+        let ambientBubbles = [];
+
+        function resetGame() {
+            game.stage = 1;
+            game.trashCollected = 0;
+            game.trashRequired = 10;
+            game.score = 0;
+            game.diverHealth = 100;
+            game.isGameOver = false;
+            game.isVictory = false;
+
+            diver.x = canvas.width / 4;
+            diver.y = canvas.height / 2;
+
+            trashes = [];
+            fishes = [];
+
+            ambientBubbles = Array.from({ length: 25 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 4 + 1,
+                speed: Math.random() * 1.5 + 0.5
+            }));
+        }
+
+        const trashTypes = [
+            { name: 'Garrafa PET', color: '#38bdf8', shape: 'bottle' },
+            { name: 'Lata de Refrigerante', color: '#f43f5e', shape: 'can' },
+            { name: 'Saco de Plástico', color: '#e2e8f0', shape: 'bag' },
+            { name: 'Barril Químico', color: '#f59e0b', shape: 'barrel' },
+            { name: 'Pneu Abandonado', color: '#475569', shape: 'tire' }
+        ];
+
+        function spawnTrash() {
+            if (trashes.length < 5 + game.stage * 2 && Math.random() < 0.04) {
+                const type = trashTypes[Math.floor(Math.random() * trashTypes.length)];
+                trashes.push({
+                    x: Math.random() * (canvas.width - 60) + 30,
+                    y: -30,
+                    size: 26,
+                    speedY: Math.random() * 1.0 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    rotation: 0,
+                    rotSpeed: (Math.random() - 0.5) * 0.05,
+                    type: type
+                });
+            }
+        }
+
+        // PEIXES (Quantidade e velocidade reduzidas para facilitar o jogo)
+        function spawnFish() {
+            if (game.stage < 2) return;
+            const maxFishes = 1 + game.stage; // Reduzido para menos inimigos simultâneos
+            if (fishes.length < maxFishes && Math.random() < 0.015) {
+                const isShark = game.stage >= 4 && Math.random() > 0.6;
+                const isBlowfish = game.stage >= 3 && !isShark && Math.random() > 0.5;
+
+                fishes.push({
+                    x: Math.random() > 0.5 ? -40 : canvas.width + 40,
+                    y: Math.random() * (canvas.height - 120) + 60,
+                    width: isShark ? 65 : (isBlowfish ? 45 : 35),
+                    height: isShark ? 35 : (isBlowfish ? 40 : 25),
+                    speed: (Math.random() * 0.8 + 0.8), // Velocidade reduzida
+                    isMutant: true,
+                    type: isShark ? 'shark' : (isBlowfish ? 'blowfish' : 'regular'),
+                    color: '#a855f7',
+                    cured: false,
+                    hp: 1 // Apenas 1 golpe necessário para curar qualquer peixe
+                });
+            }
+        }
+
+        // DESENHAR MERGULHADOR
+        function drawDiver() {
+            ctx.save();
+            ctx.translate(diver.x, diver.y);
+
+            if (diver.facing === 'left') {
+                ctx.scale(-1, 1);
+            }
+
+            // Efeito visual de soco expandido
+            if (game.isPunching) {
+                ctx.strokeStyle = '#2dd4bf';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(30, 0, 45, -Math.PI / 3, Math.PI / 3);
+                ctx.stroke();
+            }
+
+            // Tubo de Oxigénio
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(-15, -10);
+            ctx.bezierCurveTo(-30, -25, -25, 20, -10, 15);
+            ctx.stroke();
+
+            // Corpo do Fato
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.roundRect(-18, -15, 36, 45, 8);
+            ctx.fill();
+            ctx.strokeStyle = '#78350f';
+            ctx.stroke();
+
+            // Botas de Latão
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(-16, 25, 14, 12);
+            ctx.fillRect(2, 25, 14, 12);
+
+            // Braço / Soco
+            ctx.fillStyle = '#d97706';
+            if (game.isPunching) {
+                ctx.fillRect(10, -5, 30, 12);
+                ctx.fillStyle = '#2dd4bf';
+                ctx.beginPath();
+                ctx.arc(40, 1, 10, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillRect(10, -2, 16, 10);
+            }
+
+            // Capacete
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(0, -22, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Viseira
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(8, -22, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawTrash(t) {
+            ctx.save();
+            ctx.translate(t.x, t.y);
+            ctx.rotate(t.rotation);
+
+            ctx.fillStyle = t.type.color;
+            if (t.type.shape === 'bottle') {
+                ctx.fillRect(-6, -12, 12, 24);
+                ctx.fillRect(-3, -16, 6, 4);
+            } else if (t.type.shape === 'can') {
+                ctx.fillRect(-8, -10, 16, 20);
+            } else if (t.type.shape === 'bag') {
+                ctx.beginPath();
+                ctx.arc(0, 0, 12, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillRect(-10, -10, 20, 20);
+            }
+            ctx.restore();
+        }
+
+        function drawFish(f) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+
+            if (f.x > diver.x) {
+                ctx.scale(-1, 1);
+            }
+
+            if (f.isMutant) {
+                ctx.shadowColor = '#c084fc';
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = f.type === 'shark' ? '#581c87' : '#7e22ce';
+
+                ctx.beginPath();
+                ctx.ellipse(0, 0, f.width / 2, f.height / 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(-5, -f.height / 2);
+                ctx.lineTo(0, -f.height / 2 - 10);
+                ctx.lineTo(5, -f.height / 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(f.width / 4, -f.height / 6, 4, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, f.width / 2, f.height / 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(-f.width / 2, 0);
+                ctx.lineTo(-f.width / 2 - 10, -8);
+                ctx.lineTo(-f.width / 2 - 10, 8);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(f.width / 4, -3, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function update() {
+            if (game.isGameOver || game.isVictory) return;
+
+            // Movimento do Mergulhador
+            if (keys.ArrowUp || keys.KeyW) diver.y -= diver.speed;
+            if (keys.ArrowDown || keys.KeyS) diver.y += diver.speed;
+            if (keys.ArrowLeft || keys.KeyA) {
+                diver.x -= diver.speed;
+                diver.facing = 'left';
+            }
+            if (keys.ArrowRight || keys.KeyD) {
+                diver.x += diver.speed;
+                diver.facing = 'right';
+            }
+
+            diver.x = Math.max(30, Math.min(canvas.width - 30, diver.x));
+            diver.y = Math.max(40, Math.min(canvas.height - 40, diver.y));
+
+            // Bolhas do mergulhador
+            if (Math.random() < 0.1) {
+                diver.bubbles.push({
+                    x: diver.x + (diver.facing === 'right' ? 12 : -12),
+                    y: diver.y - 20,
+                    r: Math.random() * 3 + 1,
+                    speed: Math.random() * 1 + 0.5
+                });
+            }
+
+            diver.bubbles.forEach((b, idx) => {
+                b.y -= b.speed;
+                b.r += 0.02;
+                if (b.y < 0) diver.bubbles.splice(idx, 1);
+            });
+
+            // Ação de Soco (Cooldown reduzido de 25 para 12 frames)
+            if (keys.Space && game.punchCooldown <= 0) {
+                game.isPunching = true;
+                game.punchTimer = 12;
+                game.punchCooldown = 12;
+                playSound('punch');
+            }
+
+            if (game.punchTimer > 0) {
+                game.punchTimer--;
+                if (game.punchTimer === 0) game.isPunching = false;
+            }
+            if (game.punchCooldown > 0) game.punchCooldown--;
+
+            spawnTrash();
+            spawnFish();
+
+            // Atualização do Lixo
+            trashes.forEach((t, index) => {
+                t.y += t.speedY;
+                t.x += t.speedX;
+                t.rotation += t.rotSpeed;
+
+                // Raio de recolha do lixo ampliado
+                const dist = Math.hypot(diver.x - t.x, diver.y - t.y);
+                if (dist < diver.width / 2 + t.size / 2 + 12) {
+                    trashes.splice(index, 1);
+                    game.trashCollected++;
+                    game.score += 50;
+                    // RECOMPENSA FÁCIL: Recolher lixo recupera +15% de oxigénio!
+                    game.diverHealth = Math.min(100, game.diverHealth + 15);
+                    playSound('collect');
+
+                    if (game.trashCollected >= game.trashRequired) {
+                        if (game.stage < game.maxStages) {
+                            game.stage++;
+                            game.trashCollected = 0;
+                            game.trashRequired = 10 + game.stage * 2;
+                            playSound('levelUp');
+                        } else {
+                            game.isVictory = true;
+                            playSound('levelUp');
+                        }
+                    }
+                } else if (t.y > canvas.height + 40) {
+                    trashes.splice(index, 1);
+                }
+            });
+
+            // Atualização dos Peixes Mutantes
+            fishes.forEach((f, index) => {
+                if (f.isMutant) {
+                    const angle = Math.atan2(diver.y - f.y, diver.x - f.x);
+                    f.x += Math.cos(angle) * f.speed;
+                    f.y += Math.sin(angle) * f.speed;
+
+                    // Raio de Soco Ampliado para 90px (Muitíssimo mais fácil de acertar)
+                    if (game.isPunching) {
+                        const punchHitDist = Math.hypot(diver.x - f.x, diver.y - f.y);
+                        if (punchHitDist < 90) {
+                            f.hp--;
+                            if (f.hp <= 0) {
+                                f.isMutant = false; // Peixe curado!
+                                game.score += 100;
+                                playSound('heal');
+                            }
+                        }
+                    }
+
+                    // Dano reduzido de 0.5 para 0.15 por toque
+                    const touchDist = Math.hypot(diver.x - f.x, diver.y - f.y);
+                    if (touchDist < 30) {
+                        game.diverHealth -= 0.15;
+                        playSound('hit');
+                        if (game.diverHealth <= 0) {
+                            game.isGameOver = true;
+                        }
+                    }
+                } else {
+                    f.x += (f.x < canvas.width / 2 ? -2 : 2);
+                    if (f.x < -60 || f.x > canvas.width + 60) {
+                        fishes.splice(index, 1);
+                    }
+                }
+            });
+
+            ambientBubbles.forEach(b => {
+                b.y -= b.speed;
+                if (b.y < 0) {
+                    b.y = canvas.height + 10;
+                    b.x = Math.random() * canvas.width;
+                }
+            });
+        }
+
+        function renderGame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            if (game.isVictory) {
+                bgGrad.addColorStop(0, '#0284c7');
+                bgGrad.addColorStop(0.5, '#06b6d4');
+                bgGrad.addColorStop(1, '#14b8a6');
+            } else {
+                bgGrad.addColorStop(0, '#0f172a');
+                bgGrad.addColorStop(0.5, '#0c4a6e');
+                bgGrad.addColorStop(1, '#031326');
+            }
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.2, 0);
+            ctx.lineTo(canvas.width * 0.4, canvas.height);
+            ctx.lineTo(canvas.width * 0.3, canvas.height);
+            ctx.lineTo(canvas.width * 0.1, 0);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ambientBubbles.forEach(b => {
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+            diver.bubbles.forEach(b => {
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            trashes.forEach(drawTrash);
+            fishes.forEach(drawFish);
+            drawDiver();
+
+            // INTERFACE DO UTILIZADOR (HUD)
+            ctx.fillStyle = 'rgba(3, 19, 38, 0.7)';
+            ctx.fillRect(15, 15, 180, 20);
+            ctx.fillStyle = game.diverHealth > 30 ? '#2dd4bf' : '#f43f5e';
+            ctx.fillRect(15, 15, (Math.max(0, game.diverHealth) / 100) * 180, 20);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeRect(15, 15, 180, 20);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px "Plus Jakarta Sans"';
+            ctx.fillText(`OXIGÉNIO: ${Math.ceil(game.diverHealth)}%`, 22, 29);
+
+            ctx.fillStyle = '#f1f5f9';
+            ctx.font = 'bold 14px "Press Start 2P", monospace';
+            ctx.fillText(`FASE ${game.stage}/5`, canvas.width / 2 - 50, 30);
+
+            ctx.font = 'bold 12px "Plus Jakarta Sans"';
+            ctx.fillText(`Lixo Limpo: ${game.trashCollected} / ${game.trashRequired}`, canvas.width - 160, 28);
+            ctx.fillText(`Pontuação: ${game.score}`, canvas.width - 160, 48);
+
+            // TELA DE VITÓRIA
+            if (game.isVictory) {
+                ctx.fillStyle = 'rgba(3, 19, 38, 0.85)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#2dd4bf';
+                ctx.font = 'bold 24px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('OCEANO LIMPO! SALVASTE O MUNDO!', canvas.width / 2, canvas.height / 2 - 40);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '16px "Plus Jakarta Sans"';
+                ctx.fillText(`Pontuação Final: ${game.score} Pontos`, canvas.width / 2, canvas.height / 2 + 10);
+                ctx.fillText('Parabéns, Guardião! O mar está límpido e cheio de vida novamente!', canvas.width / 2, canvas.height / 2 + 40);
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.font = 'bold 14px "Plus Jakarta Sans"';
+                ctx.fillText('Clica em "Reiniciar" no menu do jogo para jogar novamente.', canvas.width / 2, canvas.height / 2 + 80);
+                ctx.textAlign = 'left';
+            }
+
+            // TELA DE GAME OVER
+            if (game.isGameOver) {
+                ctx.fillStyle = 'rgba(3, 19, 38, 0.88)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#f43f5e';
+                ctx.font = 'bold 22px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('OXIGÉNIO ESGOTADO!', canvas.width / 2, canvas.height / 2 - 20);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '15px "Plus Jakarta Sans"';
+                ctx.fillText('Clica no botão "Reiniciar" no topo para tentar de novo!', canvas.width / 2, canvas.height / 2 + 20);
+                ctx.textAlign = 'left';
+            }
+        }
+
+        function gameLoop() {
+            update();
+            renderGame();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.onload = function() {
+            resetGame();
+            gameLoop();
+        };
+    </script>
+</body>
+</html>
